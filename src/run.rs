@@ -313,7 +313,7 @@ async fn connect<P: Pipe>(
             Some(rate) => tell(vec![format!("bus at {} baud", rate.as_hz())]),
             None => bail!("no servo answers at any rate"),
         },
-        Some(rate) => c.host_baud(rate).await?,
+        Some(rate) => c.bus_baud(rate).await?,
     }
     let id = Id::new(id);
     let ping = match c.ping(id).await {
