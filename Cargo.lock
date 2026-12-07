@@ -606,7 +606,7 @@ dependencies = [
 [[package]]
 name = "osc-adapter-protocol"
 version = "0.1.0"
-source = "git+https://github.com/OpenServoCore/osc-adapter-protocol?branch=main#5bb4ceb50587b9fefc2f53a15ed615c39ce45431"
+source = "git+https://github.com/OpenServoCore/osc-adapter-protocol?branch=main#0a92096f95b3d59a8720188bebc84e3eb6decb07"
 
 [[package]]
 name = "osc-board-config"
@@ -635,7 +635,7 @@ dependencies = [
 [[package]]
 name = "osc-client"
 version = "0.1.0"
-source = "git+https://github.com/OpenServoCore/osc-client?branch=main#6a63fe51f28e7e88d9b63773cbe1ce236d57514b"
+source = "git+https://github.com/OpenServoCore/osc-client?branch=main#93f801b3f076469c9391ad8dae8214796fea0aa6"
 dependencies = [
  "futures-lite",
  "futures-timer",
@@ -655,7 +655,7 @@ dependencies = [
 [[package]]
 name = "osc-ident"
 version = "0.1.0"
-source = "git+https://github.com/OpenServoCore/osc-ident?branch=main#a211bae29b8ab64990bba29f00b4b7850e88f5ee"
+source = "git+https://github.com/OpenServoCore/osc-ident?branch=main#678958c861d09f3c19c839c325ea92faca74e77b"
 dependencies = [
  "anyhow",
  "flate2",
@@ -673,7 +673,7 @@ dependencies = [
 [[package]]
 name = "osc-ident-config"
 version = "0.1.0"
-source = "git+https://github.com/OpenServoCore/osc-ident?branch=main#a211bae29b8ab64990bba29f00b4b7850e88f5ee"
+source = "git+https://github.com/OpenServoCore/osc-ident?branch=main#678958c861d09f3c19c839c325ea92faca74e77b"
 dependencies = [
  "osc-servo-abi",
  "serde",
@@ -703,7 +703,7 @@ dependencies = [
 [[package]]
 name = "osc-integration"
 version = "0.1.0"
-source = "git+https://github.com/OpenServoCore/osc-integration?branch=main#a9e27c0344327fdb64412ecfe2b5d3e5ef067566"
+source = "git+https://github.com/OpenServoCore/osc-integration?branch=main#4f3bdcb014d8334d147cb74c5d12b308683f59d3"
 dependencies = [
  "control-table",
  "dma-buffers",
@@ -743,7 +743,7 @@ dependencies = [
 [[package]]
 name = "osc-servo-core"
 version = "0.2.1"
-source = "git+https://github.com/OpenServoCore/osc-servo-core?branch=main#0981d67b21c71185b4ad2767b5a73719dd5ee284"
+source = "git+https://github.com/OpenServoCore/osc-servo-core?branch=main#25c38c600d2175a6dc326cea1952a4e23c30dd23"
 dependencies = [
  "bbqueue",
  "control-table",
