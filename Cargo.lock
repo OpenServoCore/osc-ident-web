@@ -633,7 +633,7 @@ dependencies = [
 [[package]]
 name = "osc-client"
 version = "0.1.0"
-source = "git+https://github.com/OpenServoCore/osc-client?branch=main#eb1d00ce129e3811ae8bbc78ad8d50af2ece409c"
+source = "git+https://github.com/OpenServoCore/osc-client?branch=main#c41fc3dd70cdcb58b41d9b780e51f3fd560a04a8"
 dependencies = [
  "futures-lite",
  "futures-timer",
@@ -653,7 +653,7 @@ dependencies = [
 [[package]]
 name = "osc-ident"
 version = "0.1.0"
-source = "git+https://github.com/OpenServoCore/osc-ident?branch=main#74c3e47e06d590445680e679a3795774e5baf6fe"
+source = "git+https://github.com/OpenServoCore/osc-ident?branch=main#0dc21febe4340aee64dbf395dc6f5f430d5c7e13"
 dependencies = [
  "anyhow",
  "flate2",
@@ -671,7 +671,7 @@ dependencies = [
 [[package]]
 name = "osc-ident-config"
 version = "0.1.0"
-source = "git+https://github.com/OpenServoCore/osc-ident?branch=main#74c3e47e06d590445680e679a3795774e5baf6fe"
+source = "git+https://github.com/OpenServoCore/osc-ident?branch=main#0dc21febe4340aee64dbf395dc6f5f430d5c7e13"
 dependencies = [
  "osc-servo-abi",
  "serde",
