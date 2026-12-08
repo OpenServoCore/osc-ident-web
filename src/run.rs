@@ -15,7 +15,7 @@ use std::sync::atomic::AtomicBool;
 use anyhow::{Context, Result, bail};
 use osc_client::descriptor::{Descriptor, Registry, Selection};
 use osc_client::pipe::Pipe;
-use osc_client::{BaudRate, Client, Error, Id, mgmt};
+use osc_client::{BaudRate, Client, Error, Id};
 use osc_ident::run::steps::{StepInputs, clear_unsaved};
 use osc_ident::run::{self as of, Host, Progress, RunArgs, Store, servo_name};
 use osc_ident::sink::MemSink;
@@ -309,7 +309,7 @@ async fn connect<P: Pipe>(
     let mut c = Client::connect(open.await?).await?;
     c.set_resend(true);
     match baud {
-        None => match mgmt::find_bus_baud(&mut c).await? {
+        None => match c.find_bus_baud().await? {
             Some(rate) => tell(vec![format!("bus at {} baud", rate.as_hz())]),
             None => bail!("no servo answers at any rate"),
         },
@@ -671,10 +671,7 @@ mod tests {
                 .await
                 .expect("connect");
             c.set_resend(true);
-            mgmt::find_bus_baud(&mut c)
-                .await
-                .expect("baud")
-                .expect("found");
+            c.find_bus_baud().await.expect("baud").expect("found");
             let ping = c.ping(Id::new(ID)).await.expect("ping");
             let mut reg = Registry::new();
             reg.push(Descriptor::parse(DESCRIPTORS[0]).expect("descriptor"));
@@ -1281,8 +1278,7 @@ mod tests {
         pipe.sim_mut().seed_servo_uid(0, uid_of(ID));
         pipe.seed_calibrated(0);
         let mut c = block_on(Client::connect(pipe)).expect("connect");
-        let moved =
-            block_on(mgmt::set_baud(&mut c, &[Id::new(ID)], BaudRate::B3000000)).expect("moved");
+        let moved = block_on(c.set_baud(&[Id::new(ID)], BaudRate::B3000000)).expect("moved");
         assert!(moved.iter().all(|(_, alive)| *alive));
         let mut g = accepted(&uid());
         g.baud = Some(BaudRate::B3000000);
@@ -1303,7 +1299,7 @@ mod tests {
         };
         assert_eq!(field("backup/stored.json"), 1, "the old saved rate");
         assert_eq!(field("backup/after.json"), 3, "the rate saved");
-        block_on(mgmt::reboot(&mut c, Id::new(ID))).expect("reboot");
+        block_on(c.reboot(Id::new(ID))).expect("reboot");
         block_on(c.ping(Id::new(ID))).expect("boots at 3M");
     }
 
