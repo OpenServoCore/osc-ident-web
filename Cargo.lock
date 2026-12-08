@@ -653,7 +653,7 @@ dependencies = [
 [[package]]
 name = "osc-ident"
 version = "0.1.0"
-source = "git+https://github.com/OpenServoCore/osc-ident?branch=main#0dc21febe4340aee64dbf395dc6f5f430d5c7e13"
+source = "git+https://github.com/OpenServoCore/osc-ident?branch=main#beddccfc4b92a2374a50f51888f0c88d826dbcb5"
 dependencies = [
  "anyhow",
  "flate2",
@@ -671,7 +671,7 @@ dependencies = [
 [[package]]
 name = "osc-ident-config"
 version = "0.1.0"
-source = "git+https://github.com/OpenServoCore/osc-ident?branch=main#0dc21febe4340aee64dbf395dc6f5f430d5c7e13"
+source = "git+https://github.com/OpenServoCore/osc-ident?branch=main#beddccfc4b92a2374a50f51888f0c88d826dbcb5"
 dependencies = [
  "osc-servo-abi",
  "serde",
